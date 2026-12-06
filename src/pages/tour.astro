@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import BookButton from '../components/BookButton.astro';
+import { OHMYDESK, OFFICES, SPACE } from '../config';
+---
+<Base title="Visit us" description="Visit Harbor & Hive (demo): try a day, or ask about an office.">
+  <section class="tight">
+    <div class="wrap">
+      <p class="eyebrow">Visit us</p>
+      <h1>The best tour is a day here</h1>
+      <p class="lead">Book one day, meet the people, test the Wi-Fi and the coffee. If you like it, keep the desk.</p>
+    </div>
+  </section>
+  <section class="tight" style="padding-top: 0">
+    <div class="wrap grid-2">
+      <div class="card">
+        <div class="icon">☀️</div>
+        <h3>Try a day</h3>
+        <p class="muted">Pick a free day and pay online. Your desk is ready when you arrive.</p>
+        <button class="btn btn-primary" data-ohmydesk-popup data-ohmydesk-org={OHMYDESK.org} data-ohmydesk-plan="day_pass" data-ohmydesk-accent={OHMYDESK.accent}>Book a day pass</button>
+      </div>
+      <div class="card">
+        <div class="icon">🔑</div>
+        <h3>Looking for a team office?</h3>
+        <p class="muted">Send a short request. We reply within one work day and show you around.</p>
+        <BookButton kind="office" id={OFFICES[0]?.id ?? ''} label="Ask about an office" style="ghost" />
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="card" style="margin-top: 22px">
+        <h3>Where we are</h3>
+        <p class="muted">{SPACE.address}<br />{SPACE.hours}</p>
+        <p class="muted" style="margin:0"><small>This is a demo space, so there is no real address to visit.</small></p>
+      </div>
+    </div>
+  </section>
+</Base>

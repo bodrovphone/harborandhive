@@ -1,0 +1,15 @@
+{
+  "name": "harborandhive",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Demo website of a fictional coworking space, Harbor & Hive, showing how a space puts OhMyDesk on its own site.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  }
+}

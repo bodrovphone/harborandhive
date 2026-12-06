@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import BookButton from '../components/BookButton.astro';
+import { OFFICES } from '../config';
+---
+<Base title="Private offices" description="Private offices for small teams at Harbor & Hive (demo). Requests go straight into OhMyDesk.">
+  <section class="tight">
+    <div class="wrap">
+      <p class="eyebrow">Private offices</p>
+      <h1>A door that is yours</h1>
+      <p class="lead">Lockable offices for small teams, with all the shared spaces included.
+        Send a request with your team size and start date. We reply within one work day.</p>
+    </div>
+  </section>
+  <section class="tight" style="padding-top: 0">
+    <div class="wrap grid-2">
+      {OFFICES.map((o) => (
+        <div class="card">
+          <div class="icon">🔑</div>
+          <h3>{o.name}</h3>
+          <p class="meta">{o.size}</p>
+          <p class="muted">{o.blurb}</p>
+          <BookButton kind="office" id={o.id} label="Ask about this office" />
+        </div>
+      ))}
+    </div>
+    <div class="wrap">
+      <div class="card" style="margin-top: 22px">
+        <h3>What happens after you ask?</h3>
+        <p class="muted">Your request lands in our team's lead list right away, with your details and dates. We call or email you,
+          show you the office, and send the contract. No forms to print, no email ping-pong.</p>
+      </div>
+    </div>
+  </section>
+</Base>

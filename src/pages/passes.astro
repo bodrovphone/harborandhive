@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import { OHMYDESK } from '../config';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Day passes and plans" description="Live prices and free desks for Harbor & Hive (demo), booked through OhMyDesk.">
+  <section class="tight">
+    <div class="wrap">
+      <p class="eyebrow">Day passes and plans</p>
+      <h1>Book a desk</h1>
+      <p class="lead">Prices and free days come live from our booking system. Pick a pass, choose your days and pay online.</p>
+    </div>
+  </section>
+
+  <section class="tight" style="padding-top: 0">
+    <div class="wrap embed-layout">
+      <div class="embed-frame" id="booking">
+        <div class="placeholder">Loading the booking calendar…<br /><small>If it does not load, <a href={OHMYDESK.bookingPage} target="_blank" rel="noopener">open it in a new tab</a>.</small></div>
+      </div>
+
+      <aside class="side-panel" id="side" aria-live="polite">
+        <span class="tag" id="side-tag">Start here</span>
+        <h3 id="side-title">Not sure what to pick?</h3>
+        <div id="side-body">
+          <ul>
+            <li><b>Once in a while:</b> a day pass.</li>
+            <li><b>2 or 3 days a week:</b> flex days.</li>
+            <li><b>Every day:</b> a monthly desk.</li>
+          </ul>
+          <p class="muted">This box changes when you open a pass in the calendar.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ cfg: OHMYDESK, base }}>
+    // Best practice: mount the booking with the JS API, so the page can react to
+    // what the guest opens (onSelectionChange) and to a finished booking.
+    var TEXT = {
+      start: ['Start here', 'Not sure what to pick?', '<ul><li><b>Once in a while:</b> a day pass.</li><li><b>2 or 3 days a week:</b> flex days.</li><li><b>Every day:</b> a monthly desk.</li></ul><p class="muted">This box changes when you open a pass in the calendar.</p>'],
+      daily: ['Day pass', 'A day at the harbor', '<ul><li>Any free desk for the day</li><li>Wi-Fi, coffee and tea</li><li>Pick more than one day if you like</li></ul><p class="muted">Coming 2 or more days a week? Look at flex days too.</p>'],
+      plan: ['Plan', 'Good choice', '<ul><li>Choose your start date</li><li>Pay online, or ask for an invoice for your company</li><li>Manage it later in the member portal</li></ul>'],
+      rooms: ['Meeting rooms', 'Need a room?', '<p>Pick a room and a time. You can also <a href="' + base + '/meeting-rooms/">see all rooms</a>.</p>'],
+      offices: ['Offices', 'Looking for an office?', '<p>Send a request and we reply within one work day. <a href="' + base + '/offices/">See offices</a>.</p>'],
+      done: ['Booked', 'See you soon!', '<p>Your confirmation email is on its way. Members can see all bookings in the <a href="' + cfg.portal + '" target="_blank" rel="noopener">member portal</a>.</p>'],
+    };
+    function show(key) {
+      var t = TEXT[key] || TEXT.start;
+      document.getElementById('side-tag').textContent = t[0];
+      document.getElementById('side-title').textContent = t[1];
+      document.getElementById('side-body').innerHTML = t[2];
+    }
+    function mount() {
+      var el = document.getElementById('booking');
+      el.innerHTML = '';
+      window.OhMyDesk.inline(el, {
+        org: cfg.org,
+        accent: cfg.accent,
+        onSelectionChange: function (s) {
+          if (s.view === 'rooms') return show('rooms');
+          if (s.view === 'offices') return show('offices');
+          if (s.plan === 'daily') return show('daily');
+          if (s.plan) return show('plan');
+          show('start');
+        },
+        onBookingCompleted: function () { show('done'); },
+      });
+    }
+    (function wait(n) {
+      if (window.OhMyDesk && window.OhMyDesk.inline) return mount();
+      if (n > 200) return; // SDK did not load: the placeholder link stays.
+      setTimeout(function () { wait(n + 1); }, 50);
+    })(0);
+  </script>
+</Base>

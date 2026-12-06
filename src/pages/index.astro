@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroArt from '../components/HeroArt.astro';
+import { OHMYDESK, SPACE } from '../config';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Coworking by the harbor" description="Harbor & Hive is a demo coworking website. Book a day pass, a meeting room or an office, all powered by OhMyDesk.">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Coworking in {SPACE.city}</p>
+        <h1>Work by the water. Buzz with good people.</h1>
+        <p class="lead">Day passes, flexible plans, meeting rooms and private offices in a bright old harbor house.
+          Book in under a minute, pay online, and come in.</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" data-ohmydesk-popup data-ohmydesk-org={OHMYDESK.org} data-ohmydesk-plan="day_pass" data-ohmydesk-accent={OHMYDESK.accent}>Book a day pass</button>
+          <a class="btn btn-ghost" href={`${base}/passes/`}>See all plans</a>
+        </div>
+        <div class="stats">
+          <div><b>1 min</b><span>to book online</span></div>
+          <div><b>Live</b><span>prices and free desks</span></div>
+          <div><b>24/7</b><span>member portal</span></div>
+        </div>
+      </div>
+      <HeroArt />
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap">
+      <p class="eyebrow">Ways to work here</p>
+      <h2>Pick what fits your week</h2>
+      <div class="grid-3" style="margin-top: 28px">
+        <div class="card">
+          <div class="icon">☀️</div>
+          <h3>Day pass</h3>
+          <p class="muted">Drop in for one day. A desk, fast Wi-Fi, coffee and a sea view.</p>
+          <button class="btn btn-dark" data-ohmydesk-popup data-ohmydesk-org={OHMYDESK.org} data-ohmydesk-plan="day_pass" data-ohmydesk-accent={OHMYDESK.accent}>Book a day</button>
+        </div>
+        <div class="card">
+          <div class="icon">🐝</div>
+          <h3>Flex days</h3>
+          <p class="muted">A bundle of days to use when you like. Good for 2 or 3 days a week.</p>
+          <button class="btn btn-dark" data-ohmydesk-popup data-ohmydesk-org={OHMYDESK.org} data-ohmydesk-plan="flex" data-ohmydesk-accent={OHMYDESK.accent}>Get flex days</button>
+        </div>
+        <div class="card">
+          <div class="icon">⚓</div>
+          <h3>Monthly desk</h3>
+          <p class="muted">Your desk, every day. Leave your screen and plants here.</p>
+          <button class="btn btn-dark" data-ohmydesk-popup data-ohmydesk-org={OHMYDESK.org} data-ohmydesk-plan="monthly" data-ohmydesk-accent={OHMYDESK.accent}>Start monthly</button>
+        </div>
+      </div>
+      <p class="muted" style="margin-top: 20px">Prices are always live from our booking system, so they are never out of date. <a href={`${base}/passes/`}>See prices</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid-2" style="align-items: center">
+      <div>
+        <p class="eyebrow">Meet and focus</p>
+        <h2>Meeting rooms by the hour</h2>
+        <p class="lead">Pick a room and a time, pay online, and get a confirmation by email.</p>
+        <a class="btn btn-dark" href={`${base}/meeting-rooms/`}>See rooms and times</a>
+      </div>
+      <div>
+        <p class="eyebrow">Your own door</p>
+        <h2>Private offices</h2>
+        <p class="lead">Lockable offices for small teams. Ask for an office and we reply within one work day.</p>
+        <a class="btn btn-ghost" href={`${base}/offices/`}>See offices</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-dark">
+    <div class="wrap grid-2" style="align-items: center">
+      <div>
+        <h2>Already a member?</h2>
+        <p>Sign in to see your bookings, use your flex days, download invoices and update your details.</p>
+      </div>
+      <div class="btn-row" style="justify-content: flex-end">
+        <a class="btn btn-primary" href={OHMYDESK.portal} target="_blank" rel="noopener">Member login</a>
+        <a class="btn btn-ghost" style="border-color:#fff;color:#fff !important" href={`${base}/tour/`}>Visit us first</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap" style="max-width: 780px">
+      <p class="eyebrow">Questions</p>
+      <h2>Good to know</h2>
+      <details><summary>Do I need to book a day pass before I come?</summary><p>Yes, please book online. You get a confirmation email right away, and your desk is ready when you arrive.</p></details>
+      <details><summary>Can I pay by card?</summary><p>Yes. You pay safely online when you book. On this demo site, payments are in test mode, so no real money moves.</p></details>
+      <details><summary>Can my company pay?</summary><p>Yes. Choose "booking for my company" in the booking form and add your company details for the invoice.</p></details>
+      <details><summary>Is this a real space?</summary><p>No. Harbor &amp; Hive is a made-up space. It shows how a coworking space can put <a href="https://ohmydesk.app" target="_blank" rel="noopener">OhMyDesk</a> on its own website. <a href={`${base}/how-it-works/`}>See how it is built</a>.</p></details>
+    </div>
+  </section>
+</Base>

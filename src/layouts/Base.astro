@@ -1,0 +1,103 @@
+---
+import { OHMYDESK, SPACE } from '../config';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  badge?: boolean;
+}
+const { title, description = 'A demo coworking website that shows how a space puts OhMyDesk booking on its own site.', badge = true } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.replace(base, '') || '/';
+const nav = [
+  { href: '/passes/', label: 'Passes' },
+  { href: '/meeting-rooms/', label: 'Meeting rooms' },
+  { href: '/offices/', label: 'Offices' },
+  { href: '/tour/', label: 'Visit us' },
+  { href: '/how-it-works/', label: 'How it works' },
+];
+const isActive = (href: string) => path.startsWith(href);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · {SPACE.short} (demo)</title>
+    <meta name="description" content={description} />
+    <!-- Demo site: keep it out of search results. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <meta name="theme-color" content="#16324f" />
+  </head>
+  <body>
+    <div class="demo-bar" role="note">
+      <strong>Demo space.</strong> Harbor &amp; Hive is not a real coworking space. It shows how a space can use <a href="https://ohmydesk.app" target="_blank" rel="noopener">OhMyDesk</a> on its own website. Bookings here use test payments. <a href={`${base}/how-it-works/`}>See how it is built</a>
+    </div>
+
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="logo" href={`${base}/`} aria-label="Harbor & Hive home">
+          <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 2l12 7v14l-12 7-12-7V9z" fill="#d99a1e" />
+            <path d="M9 19c2.3 1.6 4.6 2.4 7 2.4s4.7-.8 7-2.4" stroke="#16324f" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            <path d="M16 8v10M12 12h8" stroke="#16324f" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <span>Harbor <em>&amp;</em> Hive</span>
+        </a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open menu" />
+        <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span></label>
+        <nav class="site-nav" aria-label="Main">
+          {nav.map((n) => (
+            <a href={`${base}${n.href}`} class={isActive(n.href) ? 'active' : undefined}>{n.label}</a>
+          ))}
+          <a class="btn btn-ghost" href={OHMYDESK.portal} target="_blank" rel="noopener">Member login</a>
+          <button class="btn btn-primary" data-ohmydesk-popup data-ohmydesk-org={OHMYDESK.org} data-ohmydesk-accent={OHMYDESK.accent}>Book a desk</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <p class="logo small"><span>Harbor <em>&amp;</em> Hive</span></p>
+          <p class="muted">{SPACE.address}<br />{SPACE.hours}</p>
+        </div>
+        <div>
+          <p class="footer-title">Book</p>
+          <a href={`${base}/passes/`}>Day passes and plans</a><br />
+          <a href={`${base}/meeting-rooms/`}>Meeting rooms</a><br />
+          <a href={`${base}/offices/`}>Private offices</a>
+        </div>
+        <div>
+          <p class="footer-title">Members</p>
+          <a href={OHMYDESK.portal} target="_blank" rel="noopener">Member login</a><br />
+          <a href={`${base}/tour/`}>Visit us</a>
+        </div>
+        <div>
+          <p class="footer-title">About this demo</p>
+          <p class="muted">A made-up space. Booking, payments and the member portal run on <a href="https://ohmydesk.app" target="_blank" rel="noopener">OhMyDesk</a>. <a href={`${base}/how-it-works/`}>How it works</a></p>
+        </div>
+      </div>
+    </footer>
+
+    {badge && (
+      <script is:inline async src={OHMYDESK.sdk} data-ohmydesk-badge data-ohmydesk-org={OHMYDESK.org}
+        data-ohmydesk-accent={OHMYDESK.accent} data-ohmydesk-label="Book now"></script>
+    )}
+    {!badge && <script is:inline async src={OHMYDESK.sdk}></script>}
+
+    <script is:inline>
+      // Best practice: listen for a finished booking and send it to your analytics.
+      // The SDK also pushes "ohmydesk_booking_completed" to window.dataLayer for Google Tag Manager.
+      window.addEventListener('ohmydesk:booking-completed', function (e) {
+        console.log('[Harbor & Hive] booking completed', e.detail);
+      });
+    </script>
+  </body>
+</html>

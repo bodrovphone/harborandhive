@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import BookButton from '../components/BookButton.astro';
+import { ROOMS } from '../config';
+---
+<Base title="Meeting rooms" description="Book a meeting room by the hour at Harbor & Hive (demo), powered by OhMyDesk.">
+  <section class="tight">
+    <div class="wrap">
+      <p class="eyebrow">Meeting rooms</p>
+      <h1>Rooms by the hour</h1>
+      <p class="lead">See free times, book and pay online. You get a confirmation email, and the room is ready when you come.
+        Members and guests book the same way.</p>
+    </div>
+  </section>
+  <section class="tight" style="padding-top: 0">
+    <div class="wrap grid-2">
+      {ROOMS.map((r) => (
+        <div class="card">
+          <div class="icon">🪑</div>
+          <h3>{r.name}</h3>
+          {r.seats > 0 && <p class="meta">Up to {r.seats} people</p>}
+          <p class="muted">{r.blurb}</p>
+          <BookButton kind="room" id={r.id} label="See free times" />
+        </div>
+      ))}
+    </div>
+    <div class="wrap">
+      <p class="muted" style="margin-top: 22px">Free times and prices come live from the booking system. A room is never double booked.</p>
+    </div>
+  </section>
+</Base>

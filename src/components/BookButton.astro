@@ -1,0 +1,16 @@
+---
+// One button for a room or an office.
+// With an OhMyDesk id: opens the booking popup for exactly that room or office.
+// Without an id yet: opens the full booking page on the right tab in a new tab.
+import { OHMYDESK } from '../config';
+interface Props { kind: 'room' | 'office'; id: string; label: string; style?: 'dark' | 'ghost' | 'primary' }
+const { kind, id, label, style = 'dark' } = Astro.props;
+const cls = `btn btn-${style}`;
+const tab = kind === 'room' ? 'meetings' : 'offices';
+const attrs = kind === 'room' ? { 'data-ohmydesk-room': id } : { 'data-ohmydesk-office': id };
+---
+{id ? (
+  <button class={cls} data-ohmydesk-popup data-ohmydesk-org={OHMYDESK.org} data-ohmydesk-accent={OHMYDESK.accent} {...attrs}>{label}</button>
+) : (
+  <a class={cls} href={`${OHMYDESK.bookingPage}/${tab}`} target="_blank" rel="noopener">{label}</a>
+)}

@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import { OHMYDESK } from '../config';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const org = 'your-space';
+
+const snippetScript = `<script src="${OHMYDESK.sdk}" async></script>`;
+const snippetInline = `<div data-ohmydesk-inline data-ohmydesk-org="${org}"></div>`;
+const snippetPopup = `<button data-ohmydesk-popup data-ohmydesk-org="${org}"
+        data-ohmydesk-plan="day_pass">Book a day pass</button>`;
+const snippetScoped = `<!-- One plan type: day_pass, flex, weekly, monthly (or a plan id) -->
+<button data-ohmydesk-popup data-ohmydesk-org="${org}" data-ohmydesk-plan="monthly">Start monthly</button>
+
+<!-- One meeting room or one office (ids from Booking page → Share & embed) -->
+<button data-ohmydesk-popup data-ohmydesk-org="${org}" data-ohmydesk-room="ROOM_ID">Book the Boardroom</button>
+<button data-ohmydesk-popup data-ohmydesk-org="${org}" data-ohmydesk-office="OFFICE_ID">Ask about this office</button>`;
+const snippetBadge = `<script src="${OHMYDESK.sdk}" async
+  data-ohmydesk-badge data-ohmydesk-org="${org}" data-ohmydesk-label="Book now"></script>`;
+const snippetFollow = `<div id="booking"></div>
+<script>
+  OhMyDesk.inline('#booking', {
+    org: '${org}',
+    accent: '#d99a1e',
+    onSelectionChange: (s) => {
+      // s.view: 'desks' | 'rooms' | 'offices'; s.plan: 'daily', a plan id or null
+      updateSideBox(s);
+    },
+    onBookingCompleted: (b) => showThankYou(b),
+  });
+</script>`;
+const snippetAnalytics = `// Google Tag Manager: the SDK pushes this event to window.dataLayer by itself
+//   { event: 'ohmydesk_booking_completed', product, amount, currency, bookingId }
+// Or listen yourself:
+window.addEventListener('ohmydesk:booking-completed', (e) => {
+  console.log(e.detail); // { product, amount, currency, bookingId, sessionId }
+});`;
+---
+<Base title="How this site uses OhMyDesk" description="How the Harbor & Hive demo site puts OhMyDesk booking, payments and the member portal on a normal website.">
+  <section class="tight">
+    <div class="wrap" style="max-width: 860px">
+      <p class="eyebrow">For coworking owners</p>
+      <h1>How this site uses OhMyDesk</h1>
+      <p class="lead">Harbor &amp; Hive is a normal static website. It has no backend and no database.
+        Booking, payments, the lead list and the member portal all run on <a href="https://ohmydesk.app" target="_blank" rel="noopener">OhMyDesk</a>. Here is every piece, so you can copy it.</p>
+      <p class="muted">In the code below, change <code>{org}</code> to your own space name from your booking link (<code>ohmydesk.app/book/your-space</code>).</p>
+    </div>
+  </section>
+
+  <section class="tight" style="padding-top: 0">
+    <div class="wrap" style="max-width: 860px">
+      <ol class="steps">
+        <li>
+          <h3>Add the script once</h3>
+          <p class="muted">One line on every page, before <code>&lt;/body&gt;</code>. It has no dependencies and works on WordPress, Wix, Webflow, Squarespace or plain HTML.</p>
+          <pre><code>{snippetScript}</code></pre>
+        </li>
+        <li>
+          <h3>Show the booking calendar in the page</h3>
+          <p class="muted">The <a href={`${base}/passes/`}>Passes page</a> does this. Prices and free days are always live, so you never update prices on your site.</p>
+          <pre><code>{snippetInline}</code></pre>
+        </li>
+        <li>
+          <h3>Turn your own buttons into booking buttons</h3>
+          <p class="muted">Every "Book" button on this site is a normal button with two attributes. A popup opens on the same page, so the guest does not leave your site.</p>
+          <pre><code>{snippetPopup}</code></pre>
+        </li>
+        <li>
+          <h3>Open the right thing right away</h3>
+          <p class="muted">A button for the monthly plan should open the monthly plan, not a list. The same works for one meeting room or one office.
+            An office request goes straight to your <b>Leads</b> list in OhMyDesk.</p>
+          <pre><code>{snippetScoped}</code></pre>
+        </li>
+        <li>
+          <h3>A "Book now" button on every page</h3>
+          <p class="muted">See the round button in the bottom corner of this site.</p>
+          <pre><code>{snippetBadge}</code></pre>
+        </li>
+        <li>
+          <h3>Let the page follow the guest</h3>
+          <p class="muted">On the <a href={`${base}/passes/`}>Passes page</a>, the box next to the calendar changes when the guest opens a pass.
+            Use the JS API to get these events.</p>
+          <pre><code>{snippetFollow}</code></pre>
+        </li>
+        <li>
+          <h3>Count your bookings in analytics</h3>
+          <p class="muted">Know which page and which ad brought a paid booking.</p>
+          <pre><code>{snippetAnalytics}</code></pre>
+        </li>
+        <li>
+          <h3>Link the member portal</h3>
+          <p class="muted">Members sign in to see bookings, flex days and invoices. Put a "Member login" link in your menu:</p>
+          <pre><code>{OHMYDESK.portal}</code></pre>
+        </li>
+      </ol>
+
+      <div class="card">
+        <h3>Good practice checklist</h3>
+        <ul>
+          <li>Never type prices on your site. The embed shows the live price.</li>
+          <li>Pass your brand color with <code>data-ohmydesk-accent</code>, so the booking looks like your site.</li>
+          <li>Use one scoped button per offer (day pass, flex, monthly, each room, each office).</li>
+          <li>Keep a plain booking link for places where scripts do not work: Google Maps, Instagram, email.</li>
+          <li>Put "Member login" in the menu, not only in emails.</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://ohmydesk.app" target="_blank" rel="noopener">Try OhMyDesk for your space</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
