@@ -18,13 +18,13 @@ export const OHMYDESK = {
 // `id` is the OhMyDesk id (Booking page → Share & embed → What to embed → a room or an office).
 // While `id` is empty, the button opens the full booking page and the guest picks the room there.
 export const ROOMS: { name: string; seats: number; blurb: string; id: string }[] = [
-  { name: 'The Boardroom', seats: 8, blurb: 'Big table, big screen, room for the whole team.', id: '' },
-  { name: 'Quiet Room', seats: 0, blurb: 'Small and calm. Good for calls and 1:1s.', id: '' },
+  { name: 'The Boardroom', seats: 8, blurb: 'Big table, big screen, room for the whole team.', id: 'bb1af0e7-30d4-4306-ac72-6b3438105a29' },
+  { name: 'Quiet Room', seats: 4, blurb: 'Small and calm. Good for calls and 1:1s.', id: 'e5d0cf72-f2f6-4041-a8a9-c173a9f9e975' },
 ];
 
 export const OFFICES: { name: string; size: string; blurb: string; id: string }[] = [
-  { name: 'Lighthouse office', size: '2 to 3 people', blurb: 'Window office with a lockable door.', id: '' },
-  { name: 'Dock office', size: '4 to 6 people', blurb: 'A home base for a small team.', id: '' },
+  { name: 'Lighthouse office', size: 'Up to 3 people', blurb: 'Window office with a lockable door.', id: '39e0fd4c-61e6-4f7c-a7dd-4eaae30ad002' },
+  { name: 'Dock office', size: 'Up to 6 people', blurb: 'A home base for a small team.', id: '7c913afe-2057-4842-8291-1ea361ffb0f8' },
 ];
 
 // Fictional. This space does not exist.
